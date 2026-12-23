@@ -1,0 +1,13 @@
+{
+  "slug": "agent-skills",
+  "name": "WordPress Agent Skills",
+  "version": "1.0.0",
+  "authors": ["UnleashWP", "WordPress Contributors"],
+  "license": "GPL-2.0-or-later",
+  "upstream": {
+    "name": "WordPress/agent-skills",
+    "url": "https://github.com/WordPress/agent-skills",
+    "revision": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+    "copyright": "Copyright (C) 2026 WordPress Contributors"
+  }
+}

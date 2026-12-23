@@ -1,0 +1,30 @@
+name: Report an AI mistake
+description: An AI wrote WordPress code that is wrong or unsafe.
+title: "AI mistake: "
+labels: ["ai-mistake"]
+body:
+  - type: textarea
+    id: wrote
+    attributes:
+      label: What did the AI write?
+      description: Paste the code or the advice. Remove anything private.
+      render: php
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is right?
+      description: Say in a few sentences what the code should do instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WordPress version
+      description: For example 6.8. Leave empty if it does not depend on a version.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the official page that confirms it.

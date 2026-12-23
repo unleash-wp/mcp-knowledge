@@ -1,0 +1,12 @@
+# A change to these needs the review of a maintainer: they decide what runs, what an AI is told and what the project promises.
+/.github/ @BenjaminZekavica
+/bin/ @BenjaminZekavica
+/skills/ @BenjaminZekavica
+/docs/ @BenjaminZekavica
+/README.md @BenjaminZekavica
+/CONTRIBUTING.md @BenjaminZekavica
+/SECURITY.md @BenjaminZekavica
+/CODE_OF_CONDUCT.md @BenjaminZekavica
+LICENSE @BenjaminZekavica
+NOTICE @BenjaminZekavica
+/packs/*/pack.json @BenjaminZekavica

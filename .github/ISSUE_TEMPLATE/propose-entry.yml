@@ -1,0 +1,30 @@
+name: Propose an entry
+description: Suggest a topic that should be in the knowledge.
+title: "Entry: "
+labels: ["entry"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: What would a reader search for?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What goes wrong, and what is the right way?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WordPress version
+      description: For example 6.8. Leave empty if it does not depend on a version.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the official page that confirms it.
+    validations:
+      required: true

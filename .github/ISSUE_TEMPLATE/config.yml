@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Write the entry yourself
+    url: https://mcp.unleash-wp.com/contribute/
+    about: The ways to change or add an entry, step by step.
+  - name: Security hole in a plugin or theme
+    url: https://github.com/unleash-wp/unleashwp-mcp-knowledge/blob/main/SECURITY.md
+    about: Please do not report it in a public issue. Read where it belongs.

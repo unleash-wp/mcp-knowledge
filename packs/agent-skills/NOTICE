@@ -1,0 +1,18 @@
+WordPress Agent Skills pack
+
+The entries in this folder are adapted from WordPress/agent-skills
+(https://github.com/WordPress/agent-skills). They were rewritten into the entry
+format of this repository, and parts of the text were changed or added.
+
+Copyright (C) 2026 WordPress Contributors
+
+This program is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 2 of the License, or (at your option) any later
+version. The full text of version 2 is in the file LICENSE next to this one.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The revision of the original that was used is named in pack.json.

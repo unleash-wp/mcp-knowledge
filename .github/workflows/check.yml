@@ -1,0 +1,34 @@
+name: Check entries
+
+# Never pull_request_target: a pull request from a fork is untrusted and must get no secret and no write access.
+on:
+  # Every pull request: a file that does not belong here can sit in any folder.
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # The check comes from the target branch, so a pull request cannot change what judges it. It reads the packs of the pull request.
+      # On a push there is no base: the empty ref takes the pushed commit itself.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          sparse-checkout: |
+            bin
+            skills
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: node base/bin/check.mjs

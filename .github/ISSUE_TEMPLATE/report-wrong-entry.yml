@@ -1,0 +1,32 @@
+name: Report a wrong entry
+description: An entry says something that is wrong, unsafe or out of date.
+title: "Wrong entry: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: The name or the link of the entry.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: dropdown
+    id: unsafe
+    attributes:
+      label: Does following the entry make a site unsafe?
+      options:
+        - "No"
+        - "Yes"
+        - I am not sure
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the official page or the place in the WordPress source, if you have one.

@@ -1,0 +1,9 @@
+{
+  "slug": "core",
+  "name": "WordPress Core",
+  "version": "1.0.0",
+  "authors": [
+    "UnleashWP"
+  ],
+  "license": "CC-BY-4.0"
+}
