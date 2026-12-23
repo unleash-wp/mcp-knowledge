@@ -8,4 +8,4 @@ Entries here may explain a kind of mistake and how to avoid it. They should not 
 
 ## A problem in this repository
 
-If an entry leads to unsafe code, or if you found a problem in the check or the workflow that must not be public yet, please tell us through [our contact page](https://www.unleash-wp.com/en/contact/). A mistake that is not sensitive can simply be reported with the [wrong entry form](https://github.com/unleash-wp/unleashwp-mcp-knowledge/issues/new?template=report-wrong-entry.yml).
+If an entry leads to unsafe code, or if you found a problem in the check or the workflow that must not be public yet, please tell us through [our contact page](https://www.unleash-wp.com/en/contact/). A mistake that is not sensitive can simply be reported with the [wrong entry form](https://github.com/unleash-wp/mcp-knowledge/issues/new?template=report-wrong-entry.yml).

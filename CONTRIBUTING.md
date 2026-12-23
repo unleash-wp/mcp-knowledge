@@ -10,7 +10,7 @@ We wrote a guide for your AI, called a skill, that leads it from your idea to a 
 
 ## From the website
 
-On [the website](https://mcp.unleash-wp.com/), every entry has an "Edit page" link at the bottom, which opens the file on GitHub so that you can change it there. If you prefer not to edit a file, the Contribute page links to short forms where you can report a mistake an AI made or propose a new entry, and we write the entry from what you tell us. The same forms are available under [New issue](https://github.com/unleash-wp/unleashwp-mcp-knowledge/issues/new/choose). You need a free GitHub account for both.
+On [the website](https://mcp.unleash-wp.com/), every entry has an "Edit page" link at the bottom, which opens the file on GitHub so that you can change it there. If you prefer not to edit a file, the Contribute page links to short forms where you can report a mistake an AI made or propose a new entry, and we write the entry from what you tell us. The same forms are available under [New issue](https://github.com/unleash-wp/mcp-knowledge/issues/new/choose). You need a free GitHub account for both.
 
 ## Directly on GitHub
 

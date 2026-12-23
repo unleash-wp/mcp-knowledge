@@ -12,7 +12,7 @@ Every new or changed entry goes out only after the steps in [How an entry is che
 
 ## Your first contribution
 
-1. **Choose a form.** [Report a mistake an AI made, report a wrong entry or propose a new one](https://github.com/unleash-wp/unleashwp-mcp-knowledge/issues/new/choose). You only need a free GitHub account, and plain English is good enough.
+1. **Choose a form.** [Report a mistake an AI made, report a wrong entry or propose a new one](https://github.com/unleash-wp/mcp-knowledge/issues/new/choose). You only need a free GitHub account, and plain English is good enough.
 2. **Say what you know.** Describe what went wrong or what is missing, and add the official page that confirms it if you have one.
 3. **Answer our questions.** We read what you sent, ask if something is unclear and write or correct the entry with you.
 
