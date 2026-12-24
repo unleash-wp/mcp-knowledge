@@ -14,13 +14,13 @@ signals:
     class: context
     language: php
     stripStrings: true
-    condition: "Does the site not add srcset and sizes for img with the filter wp_kses_allowed_html?"
+    condition: "Is the img list of wp_kses_post() left without srcset and sizes, because no wp_kses_allowed_html filter adds them?"
 updated: 2026-12-24
 ---
 
 ## Why
 
-The list of tags and attributes that `wp_kses_post()` allows has no `srcset`, `sizes` or `decoding` for `img`. The picture still appears, so the loss is easy to miss, but the browser can no longer choose a smaller file. `wp_get_attachment_image()` builds the tag itself and runs every attribute value through `esc_attr()` or `esc_url()`, and the WordPress Coding Standards know it as a function that escapes its own output, so no second filter is needed.
+The list of tags and attributes that `wp_kses_post()` allows has no `srcset`, `sizes` or `decoding` for `img`. The picture still appears, so the loss is easy to miss, but the browser can no longer choose a smaller file. `wp_get_attachment_image()` builds the tag itself and runs every attribute value through `esc_attr()`, and the WordPress Coding Standards know it as a function that escapes its own output, so no second filter is needed.
 
 ## Wrong
 

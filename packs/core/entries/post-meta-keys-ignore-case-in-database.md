@@ -7,7 +7,7 @@ wordpress: {}
 topic: database
 source: "https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/meta.php"
 summary: "With the usual database collation, update_post_meta() treats Notes and notes as the same key, while get_post_meta() treats them as two."
-fix: "Build every meta key with sanitize_key() and compare the results, so that case and accents cannot make a difference."
+fix: "Use the result of sanitize_key() as the meta key and refuse one that is already taken, so that case and accents make no difference."
 aliases: ["meta key case sensitive", "meta_key collation", "utf8mb4_unicode_520_ci", "get_post_meta empty after update", "duplicate meta key uppercase"]
 updated: 2026-12-24
 ---
@@ -40,4 +40,4 @@ Run the wrong code on a new post and look at the `postmeta` table. For the two k
 
 ## Applies to
 
-Post, term, user and comment meta in a database with a collation that ends in `_ci`. When users can name their own fields, run each name through `sanitize_key()`, which leaves only lowercase ASCII letters, digits, `_` and `-`, and compare the results before you accept a new one. `strtolower()` is not enough, because it leaves accents as they are.
+Post, term, user and comment meta in a database with a collation that ends in `_ci`. When users can name their own fields, run each name through `sanitize_key()`, which leaves only lowercase ASCII letters, digits, `_` and `-`. Use the result as the meta key, and refuse a result that is empty or already taken. `strtolower()` is not enough, because it leaves accents as they are.

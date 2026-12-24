@@ -14,7 +14,7 @@ signals:
     class: context
     language: php
     stripStrings: true
-    condition: "Can the encoded data hold a quote, a backslash, a line break or a letter outside ASCII?"
+    condition: "Can the encoded data hold a quote, a backslash, a line break, a tab or any character outside ASCII?"
 updated: 2026-12-24
 ---
 
