@@ -5,16 +5,16 @@ type: ai-mistake
 status: released
 wordpress: {}
 topic: database
-source: "https://developer.wordpress.org/reference/functions/update_post_meta/"
+source: "https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/meta.php"
 summary: "With the usual database collation, update_post_meta() treats Notes and notes as the same key, while get_post_meta() treats them as two."
-fix: "Use lowercase meta keys only, and compare new keys without regard to case."
+fix: "Build every meta key with sanitize_key() and compare the results, so that case and accents cannot make a difference."
 aliases: ["meta key case sensitive", "meta_key collation", "utf8mb4_unicode_520_ci", "get_post_meta empty after update", "duplicate meta key uppercase"]
 updated: 2026-12-24
 ---
 
 ## Why
 
-`update_post_meta()` looks for an existing row with `WHERE meta_key = %s`. The collations that WordPress normally uses end in `_ci`, which means that the database ignores case, so the row of `Notes` is found for `notes` and its value is replaced. `get_post_meta()` reads from a PHP array in the cache, where the two names are different. The value lands under the old spelling, and reading the new spelling gives nothing.
+`update_post_meta()` looks for an existing row with `WHERE meta_key = %s`. The collations that WordPress normally uses end in `_ci`, which means that the database ignores case, so the row of `Notes` is found for `notes` and its value is replaced. `get_post_meta()` reads from a PHP array in the cache, where the two names are different. The same collations also treat `cafe` and `café` as equal. The value lands under the old spelling, and reading the new spelling gives nothing.
 
 ## Wrong
 
@@ -40,4 +40,4 @@ Run the wrong code on a new post and look at the `postmeta` table. For the two k
 
 ## Applies to
 
-Post, term, user and comment meta in a database with a collation that ends in `_ci`. When users can name their own fields, compare the names with `strtolower()` before you accept a new one.
+Post, term, user and comment meta in a database with a collation that ends in `_ci`. When users can name their own fields, run each name through `sanitize_key()`, which leaves only lowercase ASCII letters, digits, `_` and `-`, and compare the results before you accept a new one. `strtolower()` is not enough, because it leaves accents as they are.

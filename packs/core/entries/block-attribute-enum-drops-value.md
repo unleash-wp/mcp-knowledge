@@ -13,12 +13,13 @@ updated: 2026-12-24
 
 ## Why
 
-Before a dynamic block is rendered, `WP_Block_Type::prepare_attributes_for_render()` checks each attribute against its schema. An invalid attribute is removed as a whole and replaced by its `default`. An `enum` built from the posts or terms of the site changes as soon as somebody deletes one, and a block that stored three IDs then renders none, although two of them still exist. An `enum` suits a list that is fixed in the code, such as `small` and `large`.
+Before a dynamic block is rendered, `WP_Block_Type::prepare_attributes_for_render()` checks each attribute against its schema. An invalid attribute is removed as a whole, and its `default` is used if it has one. An `enum` built from the posts or terms of the site changes as soon as somebody deletes one, and a block that stored three IDs then renders none, although two of them still exist. An `enum` suits a list that is fixed in the code, such as `small` and `large`.
 
 ## Wrong
 
 ```php
 <?php
+// my_plugin_render_related() is the same as in the right code.
 register_block_type( 'my-plugin/related', array(
 	'attributes'      => array(
 		'ids' => array(
@@ -52,7 +53,7 @@ register_block_type( 'my-plugin/related', array(
 function my_plugin_render_related( $attributes ) {
 	$items = '';
 	foreach ( $attributes['ids'] as $id ) {
-		if ( 'publish' === get_post_status( $id ) ) {
+		if ( $id > 0 && 'post' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
 			$items .= '<li>' . esc_html( get_the_title( $id ) ) . '</li>';
 		}
 	}

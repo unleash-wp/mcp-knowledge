@@ -6,9 +6,15 @@ status: released
 wordpress: {}
 topic: database
 source: "https://developer.wordpress.org/reference/functions/update_post_meta/"
-summary: "update_post_meta(), wp_insert_post() and wp_update_post() expect slashed data and unslash it, so backslashes disappear and stored JSON can no longer be decoded."
-fix: "Wrap values that do not come straight from the request in wp_slash(), and do not do it for update_option()."
+summary: "update_post_meta(), wp_insert_post() and wp_update_post() with an array expect slashed data and unslash it, so backslashes disappear and stored JSON can no longer be decoded."
+fix: "Wrap every value in wp_slash() unless it is still the raw, slashed $_POST or $_GET value, and do not do it for update_option()."
 aliases: ["wp_slash", "backslash lost in post meta", "JSON in post meta broken", "json_decode returns null post meta", "wp_unslash", "wp_insert_post backslash"]
+signals:
+  - match: '\b(?:add|update)_(?:post|user|term|comment)_meta\s*\([^;]{0,200}?,\s*(?:wp_)?json_encode\s*\('
+    class: context
+    language: php
+    stripStrings: true
+    condition: "Can the encoded data hold a quote, a backslash, a line break or a letter outside ASCII?"
 updated: 2026-12-24
 ---
 
@@ -20,16 +26,16 @@ For historical reasons these functions expect data as it arrives in `$_POST`, wi
 
 ```php
 <?php
-$data = wp_json_encode( array( 'quote' => 'Say "hi"' ) );
-update_post_meta( $post_id, '_my_plugin_data', $data );
+$data = array( 'quote' => 'Say "hi"' );
+update_post_meta( $post_id, '_my_plugin_data', wp_json_encode( $data ) );
 ```
 
 ## Right
 
 ```php
 <?php
-$data = wp_json_encode( array( 'quote' => 'Say "hi"' ) );
-update_post_meta( $post_id, '_my_plugin_data', wp_slash( $data ) );
+$data = array( 'quote' => 'Say "hi"' );
+update_post_meta( $post_id, '_my_plugin_data', wp_slash( wp_json_encode( $data ) ) );
 ```
 
 ## Test
@@ -38,4 +44,4 @@ Read the value back with `json_decode( get_post_meta( $post_id, '_my_plugin_data
 
 ## Applies to
 
-`add_post_meta()`, `update_post_meta()` and the other metadata functions, `wp_insert_post()` and `wp_update_post()`. `wp_slash()` works on strings and arrays and leaves objects as they are. A value taken from `$_POST` that was already passed through `wp_unslash()` needs `wp_slash()` again.
+`add_post_meta()`, `update_post_meta()` and the other metadata functions, `wp_insert_post()` and `wp_update_post()`. Parameters of a `WP_REST_Request` are not slashed and need `wp_slash()`. It works on strings and arrays and leaves objects as they are, so backslashes inside object properties are still lost. A value taken from `$_POST` that was already passed through `wp_unslash()` needs `wp_slash()` again.

@@ -4,9 +4,9 @@ title: "A REST update that sends one field sets all other fields back to their d
 type: ai-mistake
 status: released
 wordpress: {}
-source: "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/"
+source: "https://developer.wordpress.org/reference/classes/wp_rest_request/has_param/"
 summary: "A handler that reuses the sanitizer of a settings form reads a missing key as off or empty, so a request with one field erases the others and still answers 200."
-fix: "Start from the stored values and change only the keys that has_param() finds in the request."
+fix: "Declare a type for each argument, start from the stored values and change only the keys that has_param() finds in the request."
 aliases: ["partial update REST", "settings reset to default", "has_param", "missing key false checkbox", "REST PATCH options overwritten"]
 updated: 2026-12-24
 ---
@@ -33,6 +33,18 @@ function my_plugin_update_settings( WP_REST_Request $request ) {
 
 ```php
 <?php
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'my-plugin/v1', '/settings', array(
+		'methods'             => 'POST',
+		'callback'            => 'my_plugin_update_settings',
+		'permission_callback' => fn() => current_user_can( 'manage_options' ),
+		'args'                => array(
+			'title'  => array( 'type' => 'string' ),
+			'active' => array( 'type' => 'boolean' ),
+		),
+	) );
+} );
+
 function my_plugin_update_settings( WP_REST_Request $request ) {
 	$settings = wp_parse_args(
 		get_option( 'my_plugin_settings', array() ),
@@ -51,8 +63,8 @@ function my_plugin_update_settings( WP_REST_Request $request ) {
 
 ## Test
 
-Store a title and `active` as true, then send a request that holds only a new title. The wrong code also turns `active` off. The right code keeps it, and a request with `active` as false still turns it off.
+Store a title and `active` as true, then send a request that holds only a new title. The wrong code also turns `active` off. The right code keeps it, a request with `active` as false still turns it off, and `null` for either field is refused with status 400.
 
 ## Applies to
 
-Callbacks of `register_rest_route()` that update stored settings or records. The route still needs its own `permission_callback`. An argument with a `default` in the route counts as present, so leave the default out for these fields.
+Callbacks of `register_rest_route()` that update stored settings or records. Without a `type` in `args`, a `null` counts as present and empties the field. An argument with a `default` also counts as present, so leave the default out for these fields.
