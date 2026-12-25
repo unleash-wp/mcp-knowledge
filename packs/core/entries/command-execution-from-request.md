@@ -13,13 +13,13 @@ signals:
     class: certain
     language: php
     stripStrings: true
-    unless: '\b(?:in_array|array_key_exists|preg_match)\s*\(|\bswitch\s*\(|\bescapeshell(?:arg|cmd)\s*\(|\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)|(?:===|!==|==|!=)\s*\$_(?:GET|POST|REQUEST|COOKIE)\b|\$_(?:GET|POST|REQUEST|COOKIE)\s*(?:\[[^\]\n]{1,60}\]\s*){1,4}(?:===|!==|==|!=)'
+    unless: '\b(?:in_array|array_key_exists|preg_match)\s*\(|\bswitch\s*\(|\bescapeshell(?:arg|cmd)\s*\(|\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)|(?:===|!==|==|!=)\s*\$_(?:GET|POST|REQUEST|COOKIE)\b|\$_(?:GET|POST|REQUEST|COOKIE)\s*(?:\[[^\]\n]{1,60}\]\s*){1,4}(?:===|!==|==|!=)'
     unlessIn: function
   - match: '`[^`\n]{0,150}\$_(?:GET|POST|REQUEST|COOKIE)\b[^`\n]{0,150}`'
     class: certain
     language: php
     stripStrings: true
-    unless: '\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)|(?:===|!==|==|!=)\s*\$_(?:GET|POST|REQUEST|COOKIE)\b|\$_(?:GET|POST|REQUEST|COOKIE)\s*(?:\[[^\]\n]{1,60}\]\s*){1,4}(?:===|!==|==|!=)'
+    unless: '\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)|(?:===|!==|==|!=)\s*\$_(?:GET|POST|REQUEST|COOKIE)\b|\$_(?:GET|POST|REQUEST|COOKIE)\s*(?:\[[^\]\n]{1,60}\]\s*){1,4}(?:===|!==|==|!=)'
     unlessIn: function
   - match: '(?<![\w>:$])(?:shell_exec|exec|system|passthru|popen|proc_open)\s*\('
     class: context

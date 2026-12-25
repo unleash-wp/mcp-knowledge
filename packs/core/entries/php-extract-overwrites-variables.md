@@ -8,7 +8,12 @@ source: "https://www.php.net/manual/en/function.extract.php"
 summary: "extract( $_POST ) or extract( $atts ) creates one variable per array key, so a request can overwrite $is_admin, $path or any other variable that is already in scope."
 fix: "Read the keys you need one by one, or use shortcode_atts() and wp_parse_args() and keep the result in an array."
 aliases: ["extract", "extract POST", "extract shortcode atts", "variable overwrite", "EXTR_SKIP", "extract($_GET)", "register_globals"]
-updated: 2026-12-20
+signals:
+  - match: '(?<!->\s{0,4}|::\s{0,4}|function\s{1,8})\bextract\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_(?:POST|GET|REQUEST|COOKIE)\b(?![^;]{0,120}EXTR_PREFIX_ALL)'
+    class: certain
+    language: php
+    stripStrings: true
+updated: 2026-12-24
 ---
 
 ## Why

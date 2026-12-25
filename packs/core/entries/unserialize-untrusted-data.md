@@ -14,7 +14,7 @@ signals:
     class: certain
     language: php
     stripStrings: true
-    unless: '\bhash_equals\s*\(|\bunserialize\s*\([^;]{0,300},\s*(?:array\s*\(|\[)|\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
+    unless: '\bhash_equals\s*\(|\bunserialize\s*\([^;]{0,300},\s*(?:array\s*\(|\[)|\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
     unlessIn: function
   - match: '\b(?:maybe_)?unserialize\s*\(\s*(?:(?:base64_decode|wp_unslash|stripslashes|urldecode|trim)\s*\(\s*){0,3}\$_(?:GET|POST|REQUEST|COOKIE)\b'
     class: context

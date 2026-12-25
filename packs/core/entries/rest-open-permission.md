@@ -30,7 +30,13 @@ signals:
     condition: "Are the route arguments built without a permission_callback, also in the code that assembles them?"
     unless: '[''"]permission_callback[''"]\s*=>'
     unlessIn: call
-updated: 2026-12-20
+  - match: '\bfunction\s+\w{0,40}(?:permission|allow|access|authori[sz]|can_)\w{0,40}\s*\([^)]{0,80}\)\s*(?::\s*bool\s*)?\{\s*return\s+true\s*;\s*\}'
+    flags: 'i'
+    class: context
+    language: php
+    stripStrings: true
+    condition: "Is this the permission_callback of a route that writes or returns private data?"
+updated: 2026-12-24
 ---
 
 ## Why

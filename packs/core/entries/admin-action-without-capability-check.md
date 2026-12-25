@@ -10,21 +10,21 @@ summary: "A handler that changes data must check current_user_can() for the acti
 fix: "Call current_user_can() with the narrowest capability before the first write."
 aliases: ["check permission", "capability check", "current_user_can", "privilege escalation", "admin_post", "administrators", "admins only", "menu item", "permissions"]
 signals:
-  - match: '(?:\b(?:update_option|add_option|delete_option|update_post_meta|delete_post_meta|update_user_meta|wp_insert_post|wp_update_post|wp_delete_post|wp_delete_user|wp_update_user)|\$wpdb\s*->\s*(?:insert|update|delete))\s*\('
+  - match: '(?:\b(?:update_option|add_option|delete_option|update_post_meta|delete_post_meta|update_user_meta|wp_insert_post|wp_update_post|wp_delete_post|wp_trash_post|wp_delete_user|wp_update_user)|\$wpdb\s*->\s*(?:insert|update|delete))\s*\('
     class: context
     language: php
     condition: "Is it an admin, admin-post or AJAX handler that writes without a capability check? Only a form for logged-out visitors that adds one entry of a fixed kind needs none."
     unless: '\b(?:current_user_can|user_can|current_user_can_for_blog)\s*\(|^(?=[\s\S])(?![\s\S]*(?:\$_(?:POST|GET|REQUEST)\b|\b(?:wp_die|filter_input|check_admin_referer|check_ajax_referer|wp_verify_nonce|wp_send_json\w*|wp_safe_redirect|wp_redirect)\s*\())'
     unlessIn: function
     stripStrings: true
-  - match: '\bif\s*\(\s*is_admin\s*\(\s*\)\s*\)\s*\{[^}]{0,300}?\b(?:update_option|delete_option|add_option|wp_delete_\w+|wp_update_\w+|wp_insert_\w+|update_\w+_meta|delete_\w+_meta)\s*\('
+  - match: '\bif\s*\(\s*is_admin\s*\(\s*\)\s*\)\s*\{[^}]{0,300}?\b(?:update_option|delete_option|add_option|wp_delete_\w+|wp_trash_post|wp_update_\w+|wp_insert_\w+|update_\w+_meta|delete_\w+_meta)\s*\('
     class: context
     language: php
     stripStrings: true
     condition: "Is is_admin() the only test of who may do this? It only says the request is for the admin area."
     unless: '\bcurrent_user_can\s*\('
     unlessIn: function
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 ## Why

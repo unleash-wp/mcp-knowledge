@@ -13,13 +13,13 @@ signals:
     class: certain
     language: php
     stripStrings: true
-    unless: '\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
+    unless: '\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
     unlessIn: function
   - match: '(?<![\w>$:])call_user_func(?:_array)?\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\s*\['
     class: certain
     language: php
     stripStrings: true
-    unless: '\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
+    unless: '\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
     unlessIn: function
   - match: '(?<![\w>$:])call_user_func(?:_array)?\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\s*\['
     class: context
@@ -31,12 +31,14 @@ signals:
     language: php
     stripStrings: true
     condition: "Can any part of the evaluated string come from the request, an option, a file or a remote response?"
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 ## Why
 
 The PHP manual calls `eval()` very dangerous because it runs any string as code, and says its use is discouraged. A value from the request, a stored option or a response from another server that reaches `eval()` gives its sender the full rights of the plugin. Escaping or `sanitize_text_field()` does not help, since the text is meant to be code. A nonce or a capability check only limits who can send it. Replace the string with data: a fixed list of allowed operations, chosen by a key from the request, each one a function you wrote.
+
+The same holds in the browser. `eval()` and `new Function()` run text as JavaScript, so text from the address bar, from a `message` event or from a server answer then runs with the rights of the visitor. Read data with `JSON.parse()` and pick a function from an object you wrote.
 
 ## Wrong
 

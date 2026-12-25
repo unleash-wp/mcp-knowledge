@@ -22,9 +22,21 @@ signals:
     class: certain
     language: php
     stripStrings: true
-    unless: '\b(?:in_array|array_key_exists|preg_match|basename|sanitize_file_name|validate_file)\s*\(|\bswitch\s*\(|\bwhitelist|\ballowed|\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)|(?:===|!==|==|!=)\s*\$_(?:GET|POST|REQUEST|COOKIE)\b|\$_(?:GET|POST|REQUEST|COOKIE)\s*(?:\[[^\]\n]{1,60}\]\s*){1,4}(?:===|!==|==|!=)'
+    unless: '\b(?:in_array|array_key_exists|preg_match|basename|sanitize_file_name|validate_file)\s*\(|\bswitch\s*\(|\bwhitelist|\ballowed|\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)|(?:===|!==|==|!=)\s*\$_(?:GET|POST|REQUEST|COOKIE)\b|\$_(?:GET|POST|REQUEST|COOKIE)\s*(?:\[[^\]\n]{1,60}\]\s*){1,4}(?:===|!==|==|!=)'
     unlessIn: function
-updated: 2026-12-20
+  - match: '\b(?:include|require)(?:_once)?\b[^;\n]{0,80}"[^"\n$]{0,80}\{?\$(?!_)\w+'
+    class: context
+    language: php
+    condition: "Does the variable in the path come from the request without being checked against a fixed list?"
+    unless: '^(?![\s\S]*\$_(?:GET|POST|REQUEST|COOKIE))|\b(?:in_array|array_key_exists|validate_file)\s*\(|\bswitch\s*\('
+    unlessIn: function
+  - match: '\bunlink\s*\([^;\n]{0,120}\.\s*\$(?!_)\w+'
+    class: context
+    language: php
+    condition: "Does the file name come from the request without basename() or a check against a fixed list?"
+    unless: '^(?![\s\S]*\$_(?:GET|POST|REQUEST|COOKIE))|\b(?:in_array|array_key_exists|validate_file|basename|sanitize_file_name)\s*\('
+    unlessIn: function
+updated: 2026-12-24
 ---
 
 ## Why
