@@ -14,14 +14,10 @@ signals:
     class: context
     language: php
     condition: "Is a value joined into the query text that is not an integer cast, a table name or a placeholder?"
-  - match: '\$wpdb\s*->\s*prepare\s*\(\s*(?:"[^"%]{0,300}"|''[^''%]{0,300}'')\s*\.\s*(?!\$wpdb\b|\$\w*table|(?:absint|intval|esc_sql)\b|[A-Z][A-Z0-9_]+\b)[$a-zA-Z_]'
-    class: context
-    language: php
-    condition: "Is a value joined into a prepare() text that has no placeholder?"
   - match: '\$wpdb\s*->\s*(?:query|get_results|get_var|get_row|get_col)\s*\(\s*(?:"[^"]{0,300}"|''[^'']{0,300}'')\s*\.\s*\$_(?:GET|POST|REQUEST|COOKIE)\b'
     class: certain
     language: php
-  - match: '\$wpdb\s*->\s*(?:query|get_results|get_var|get_row|get_col)\s*\(\s*"[^"]{0,300}?(?<!\[\s{0,3})\$_(?:GET|POST|REQUEST|COOKIE)\b'
+  - match: '\$wpdb\s*->\s*(?:prepare|query|get_results|get_var|get_row|get_col)\s*\(\s*"[^"]{0,300}?(?<!\[\s{0,3})\$_(?:GET|POST|REQUEST|COOKIE)\b'
     class: certain
     language: php
   - match: '\$wpdb\s*->\s*(?:prepare|query|get_results|get_var|get_row|get_col)\s*\(\s*"[^"]{0,300}?\$(?!wpdb\b|\w*table)[a-zA-Z_]'
@@ -34,7 +30,55 @@ signals:
     condition: "Was the variable built without $wpdb->prepare()?"
     unless: '\$wpdb\s*->\s*prepare\s*\('
     unlessIn: function
-updated: 2026-12-20
+  - match: '\$wpdb\s*->\s*(?:prepare|query|get_results|get_var|get_row|get_col)\s*\(\s*(?:(?:"[^"]{0,300}"|\''[^\'']{0,300}\''|\$wpdb\s*->\s*\w+|\$\w*table\w*)\s*\.\s*){1,6}(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\b'
+    class: certain
+    language: php
+    unless: '\b(?:in_array|array_key_exists)\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_'
+    unlessIn: function
+  - match: '\$wpdb\s*->\s*\w{5,11}\s*\(\s*sprintf\s*\(\s*(?![^;]{0,300}?(?<!%)%[0-9$]{0,4}[dfF])(?:"[^"]{0,300}"|\''[^\n]{0,300}?\''(?=\s*,))\s*,\s*(?:(?:(?:\$wpdb\s*->\s*\w+|\$\w*table\w*|(?:absint|intval)\s*\([^()]{0,60}\)|\(\s*int\s*\)[^,;()]{1,60}|[0-9]+)|\$\w+)\s*,\s*){0,6}(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\b'
+    class: certain
+    language: php
+    unless: '\b(?:in_array|array_key_exists)\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_'
+    unlessIn: function
+  - match: '(?:=|<|>|\bIN\s*\(|\bLIMIT|\bBY)\s*["\'']\s*\.\s*esc_sql\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\b'
+    flags: 'i'
+    class: certain
+    language: php
+    unless: '\b(?:in_array|array_key_exists)\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_'
+    unlessIn: function
+  - match: '\$wpdb\s*->\s*\w{5,11}\s*\(\s*sprintf\s*\(\s*(?=[^;]{0,300}?(?<!%)%(?:[0-9]\$)?\''?s)(?:"[^"]{0,300}"|\''[^\n]{0,300}?\''(?=\s*,))\s*,\s*(?:(?:\$wpdb\s*->\s*\w+|\$\w*table\w*|(?:absint|intval)\s*\([^()]{0,60}\)|\(\s*int\s*\)[^,;()]{1,60}|[0-9]+)\s*,\s*){0,6}(?!\$wpdb\b|\$\w*table|(?:absint|intval)\b|[A-Z][A-Z0-9_]+\b)[$a-zA-Z_]'
+    class: context
+    language: php
+    condition: "Can a value from outside reach this sprintf() without a cast or a fixed list? sprintf() does not escape."
+    unless: '\b(?:in_array|array_key_exists)\s*\('
+    unlessIn: function
+  - match: '(?:=|<|>|\bIN\s*\(|\bLIMIT|\bBY)\s*["\'']\s*\.\s*esc_sql\s*\(\s*'
+    flags: 'i'
+    class: context
+    language: php
+    condition: "esc_sql() only protects a value inside quotes. Is this one quoted, a number cast or from a fixed list?"
+    unless: '\b(?:in_array|array_key_exists|sanitize_sql_orderby|absint|intval)\s*\('
+    unlessIn: function
+  - match: '\$wpdb\s*->\s*prepare\s*\(\s*(?:(?:"[^"]{0,300}"|\''[^\'']{0,300}\''|\$wpdb\s*->\s*\w+|\$\w*table\w*)\s*\.\s*){1,6}(?!\$wpdb\b|\$\w*table|(?:absint|intval|esc_sql|str_repeat)\b|implode\s*\([^$;]{0,40}array_fill|[A-Z][A-Z0-9_]+\b)[$a-zA-Z_]'
+    class: context
+    language: php
+    condition: "Is a value joined into the prepare() text that is not an integer cast, a table name or a list of placeholders?"
+  - match: '\$wpdb\s*->\s*prepare\s*\(\s*\$(?!wpdb\b|\w*table)\w+\s*[,)]'
+    class: context
+    language: php
+    condition: "Is the query text in this variable fixed, with placeholders for every value?"
+    unless: '^(?![\s\S]*\$_(?:GET|POST|REQUEST|COOKIE))'
+    unlessIn: function
+  - match: '\$wpdb\s*->\s*\w{5,11}\s*\(\s*sprintf\s*\(\s*(?![^;]{0,300}?(?<!%)%[0-9$]{0,4}[dfF])(?:"[^"]{0,300}"|\''[^\n]{0,300}?\''(?=\s*,))\s*,\s*(?:(?:(?:\$wpdb\s*->\s*\w+|\$\w*table\w*|(?:absint|intval)\s*\([^()]{0,60}\)|\(\s*int\s*\)[^,;()]{1,60}|[0-9]+)|\$\w+)\s*,\s*){0,6}(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\b'
+    class: context
+    language: php
+    condition: "Is this request value compared with a fixed list before it reaches the query?"
+  - match: '(?:=|<|>|\bIN\s*\(|\bLIMIT|\bBY)\s*["\'']\s*\.\s*esc_sql\s*\(\s*(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\b'
+    flags: 'i'
+    class: context
+    language: php
+    condition: "Is this request value compared with a fixed list before it reaches the query?"
+updated: 2026-12-24
 ---
 
 ## Why

@@ -18,7 +18,11 @@ signals:
     class: context
     language: js
     condition: "the code is an editor script that uses the global wp.editPost"
-updated: 2026-12-20
+  - match: '\{[^{}]{0,200}?\bPlugin(?:BlockSettingsMenuItem|DocumentSettingPanel|MoreMenuItem|PrePublishPanel|PostPublishPanel|PostStatusInfo|Sidebar|SidebarMoreMenuItem)\b[^{}]{0,200}\}\s*=\s*(?:window\.)?wp\.editPost\b'
+    class: context
+    language: js
+    condition: "the code is an editor script that uses the global wp.editPost"
+updated: 2026-12-24
 ---
 
 ## Why

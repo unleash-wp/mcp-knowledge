@@ -28,13 +28,13 @@ signals:
     class: context
     language: php
     condition: "Does the format string print HTML with the value unescaped?"
-  - match: '\b(?:get_option|get_theme_mod|get_post_meta|get_user_meta|get_term_meta)\s*\([^;]{0,120};[\s\S]{0,300}?\b(?:value|href|src|title|alt|content|placeholder|class|id|name|data-[\w-]+)=\\?[''"]{1,3}\s*\.\s*\$\w+\s*\.\s*\\?[''"]{1,3}'
+  - match: '\b(?:get_option|get_theme_mod|get_post_meta|get_user_meta|get_term_meta)\s*\([^;]{0,120};[\s\S]{0,300}?\b(?:value|href|src|title|alt|content|placeholder|class|id|name|data-[\w-]{1,60})=\\?[''"]{1,3}\s*\.\s*\$\w+\s*\.\s*\\?[''"]{1,3}'
     class: context
     language: php
     condition: "Is the stored value printed inside an HTML attribute without esc_attr() or esc_url()?"
     unless: '\besc_(?:attr|url)\s*\('
     unlessIn: function
-  - match: '\b(?:value|href|src|title|alt|content|placeholder|class|id|name|data-[\w-]+)=\\?[''"]{1,3}\s*\.\s*(?:get_option|get_theme_mod|get_post_meta|get_user_meta)\s*\([^;]{0,100}\)\s*\.\s*\\?[''"]{1,3}'
+  - match: '\b(?:value|href|src|title|alt|content|placeholder|class|id|name|data-[\w-]{1,60})=\\?[''"]{1,3}\s*\.\s*(?:get_option|get_theme_mod|get_post_meta|get_user_meta)\s*\([^;]{0,100}\)\s*\.\s*\\?[''"]{1,3}'
     class: context
     language: php
     condition: "Is the stored value printed inside an HTML attribute without esc_attr() or esc_url()?"

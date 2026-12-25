@@ -10,19 +10,27 @@ summary: "A handler that changes data must verify a nonce for its action, otherw
 fix: "Call check_ajax_referer() or check_admin_referer() before changing anything, and send the nonce with the request."
 aliases: ["CSRF", "verify nonce", "nonce missing", "wp_verify_nonce", "check_ajax_referer", "secure form", "cross-site request forgery", "forged request", "protect a form", "admin form", "without page reload", "ajax form", "submit a form"]
 signals:
-  - match: '(?:\b(?:update_option|add_option|delete_option|update_post_meta|delete_post_meta|update_user_meta|wp_insert_post|wp_update_post|wp_delete_post|wp_delete_user|wp_update_user)|\$wpdb\s*->\s*(?:insert|update|delete))\s*\('
+  - match: '(?:\b(?:update_option|add_option|delete_option|update_post_meta|delete_post_meta|update_user_meta|wp_insert_post|wp_update_post|wp_delete_post|wp_trash_post|wp_delete_user|wp_update_user)|\$wpdb\s*->\s*(?:insert|update|delete))\s*\('
     class: context
     language: php
     condition: "Is the function a request handler that changes data without a nonce check?"
     unless: '\b(?:check_ajax_referer|check_admin_referer|wp_verify_nonce)\s*\(|^(?=[\s\S])(?![\s\S]*(?:\$_(?:POST|GET|REQUEST)\b|\b(?:wp_die|filter_input|check_admin_referer|check_ajax_referer|wp_verify_nonce|wp_send_json\w*|wp_safe_redirect|wp_redirect)\s*\())'
     unlessIn: function
     stripStrings: true
+  # The SQL sits in a string or heredoc, so this signal reads strings: only a statement that starts with a write word.
+  - match: '\$wpdb\s*->\s*query\s*\(\s*(?:\$wpdb\s*->\s*prepare\s*\(\s*)?(?:["'']|<<<[ \t]*["'']?\w+["'']?[ \t]*\r?\n)\s*(?:INSERT|UPDATE|DELETE|REPLACE|TRUNCATE|DROP|ALTER)\b'
+    flags: 'i'
+    class: context
+    language: php
+    condition: "Is the function a request handler that changes data without a nonce check?"
+    unless: '\b(?:check_ajax_referer|check_admin_referer|wp_verify_nonce)\s*\(|^(?=[\s\S])(?![\s\S]*(?:\$_(?:POST|GET|REQUEST)\b|\b(?:wp_die|filter_input|check_admin_referer|check_ajax_referer|wp_verify_nonce|wp_send_json\w*|wp_safe_redirect|wp_redirect)\s*\())'
+    unlessIn: function
   - match: '(?<=[;{}]\s{0,60})wp_verify_nonce[ \t]*\((?![^;\n]*(?:\|\||&&|(?<!\?)\?(?!\?)|\b(?:or|and|xor)\b))[^;\n]{0,200}\)[ \t]*;'
     flags: 'i'
     class: certain
     language: php
     stripStrings: true
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 ## Why

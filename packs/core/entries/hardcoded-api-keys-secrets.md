@@ -10,10 +10,10 @@ summary: "Keys, tokens and passwords must not be written into code that is commi
 fix: "Read the secret at runtime from a constant in wp-config.php or an environment variable, and rotate any key that was committed."
 aliases: ["API key in code", "where to keep an API key", "store an API key safely", "password in code", "credentials", "secrets", "hardcoded credentials", "token in source code"]
 signals:
-  - match: '\b(?:sk_live_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{16,}|gh[pousr]_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{36,}|AKIA(?=[0-9A-Z]{0,16}\d)(?![0-9A-Z]{9}EXAMPLE)[0-9A-Z]{16}\b)|-----BEGIN (?:[A-Z]{2,10} )?PRIVATE KEY-----(?:\\[rn]|\s){0,8}[A-Za-z0-9+/=]{40}'
+  - match: '\b(?:sk_live_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{16,}|gh[pousr]_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{36,}|xkeysib-(?=[0-9a-f]{0,60}\d)[0-9a-f]{32,}-[0-9A-Za-z]{8,}|sk-proj-(?=[\w-]{0,60}\d)[\w-]{32,}|AKIA(?=[0-9A-Z]{0,16}\d)(?![0-9A-Z]{9}EXAMPLE)[0-9A-Z]{16}\b)|-----BEGIN (?:[A-Z]{2,10} )?PRIVATE KEY-----(?:\\[rn]|\s){0,8}[A-Za-z0-9+/=]{40}'
     class: certain
     language: php
-  - match: '\b(?:sk_live_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{16,}|gh[pousr]_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{36,}|AKIA(?=[0-9A-Z]{0,16}\d)(?![0-9A-Z]{9}EXAMPLE)[0-9A-Z]{16}\b)|-----BEGIN (?:[A-Z]{2,10} )?PRIVATE KEY-----(?:\\[rn]|\s){0,8}[A-Za-z0-9+/=]{40}'
+  - match: '\b(?:sk_live_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{16,}|gh[pousr]_(?=[0-9A-Za-z]{0,60}\d)[0-9A-Za-z]{36,}|xkeysib-(?=[0-9a-f]{0,60}\d)[0-9a-f]{32,}-[0-9A-Za-z]{8,}|sk-proj-(?=[\w-]{0,60}\d)[\w-]{32,}|AKIA(?=[0-9A-Z]{0,16}\d)(?![0-9A-Z]{9}EXAMPLE)[0-9A-Z]{16}\b)|-----BEGIN (?:[A-Z]{2,10} )?PRIVATE KEY-----(?:\\[rn]|\s){0,8}[A-Za-z0-9+/=]{40}'
     class: certain
     language: js
   - match: '\bdefine\s*\(\s*[''"][A-Z0-9_]{0,60}(?:API_KEY|SECRET|TOKEN|PASSWORD)[A-Z0-9_]{0,60}[''"]\s*,\s*[''"][^''"]{8,200}[''"]'
@@ -25,7 +25,7 @@ signals:
     class: context
     language: php
     condition: "Is the string a real credential and not a placeholder or a test value?"
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 ## Why

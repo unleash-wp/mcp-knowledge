@@ -21,7 +21,7 @@ signals:
     class: certain
     language: php
     stripStrings: true
-    unless: '\b(?:wp_check_password|wp_authenticate|wp_signon|hash_equals)\b|\bcurrent_user_can\s*\(\s*(?:''\s*''|\"\s*\")\s*,|\bif\s*\((?!\s*!?\s*(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
+    unless: '\b(?:wp_check_password|wp_authenticate|wp_signon|hash_equals)\b|\bcurrent_user_can\s*\(\s*(?:''\s*''|\"\s*\")\s*,|\bif\s*\((?!\s*(?:!\s*)?(?:isset|empty)\s*\(\s*\$_)[^{;]{0,300}\$_(?:GET|POST|REQUEST|COOKIE)|=\s*match\s*\(\s*\$_(?:GET|POST|REQUEST|COOKIE)'
     unlessIn: function
   - match: '\bwp_set_auth_cookie\s*\(\s*(?:(?:absint|intval)\s*\(\s*|\(int\)\s*)?\$_(?:GET|POST|REQUEST|COOKIE)\s*\['
     class: context
