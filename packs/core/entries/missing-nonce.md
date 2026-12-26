@@ -25,7 +25,7 @@ signals:
     condition: "Is the function a request handler that changes data without a nonce check?"
     unless: '\b(?:check_ajax_referer|check_admin_referer|wp_verify_nonce)\s*\(|^(?=[\s\S])(?![\s\S]*(?:\$_(?:POST|GET|REQUEST)\b|\b(?:wp_die|filter_input|check_admin_referer|check_ajax_referer|wp_verify_nonce|wp_send_json\w*|wp_safe_redirect|wp_redirect)\s*\())'
     unlessIn: function
-  - match: '(?<=[;{}]\s{0,60})wp_verify_nonce[ \t]*\((?![^;\n]*(?:\|\||&&|(?<!\?)\?(?!\?)|\b(?:or|and|xor)\b))[^;\n]{0,200}\)[ \t]*;'
+  - match: 'wp_verify_nonce(?<=[;{}]\s{0,60}wp_verify_nonce)[ \t]*\((?![^;\n]*(?:\|\||&&|(?<!\?)\?(?!\?)|\b(?:or|and|xor)\b))[^;\n]{0,200}\)[ \t]*;'
     flags: 'i'
     class: certain
     language: php
