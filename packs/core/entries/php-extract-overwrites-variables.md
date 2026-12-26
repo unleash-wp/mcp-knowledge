@@ -13,7 +13,7 @@ signals:
     class: certain
     language: php
     stripStrings: true
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 ## Why
@@ -24,10 +24,15 @@ updated: 2026-12-24
 
 ```php
 <?php
-$is_admin = current_user_can( 'manage_options' );
-extract( $_POST ); // A field "is_admin" with value 1 replaces the check.
-if ( $is_admin ) {
-	acme_delete_everything();
+add_action( 'admin_post_acme_delete', 'acme_handle_delete' );
+
+function acme_handle_delete() {
+	check_admin_referer( 'acme_delete' );
+	$is_admin = current_user_can( 'manage_options' );
+	extract( $_POST ); // A field "is_admin" with value 1 replaces the check.
+	if ( $is_admin ) {
+		acme_delete_named( $name );
+	}
 }
 ```
 
@@ -35,8 +40,13 @@ if ( $is_admin ) {
 
 ```php
 <?php
-if ( current_user_can( 'manage_options' ) ) {
+add_action( 'admin_post_acme_delete', 'acme_handle_delete' );
+
+function acme_handle_delete() {
 	check_admin_referer( 'acme_delete' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( '', 403 );
+	}
 	$name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 	acme_delete_named( $name );
 }
@@ -44,7 +54,7 @@ if ( current_user_can( 'manage_options' ) ) {
 
 ## Test
 
-Post `is_admin=1` as a user without the capability. The wrong code runs the delete; the right one does not. Post as an administrator without the `acme_delete` nonce: the right code stops with an error page. In PHP, `$a = 0; extract( array( 'a' => 1 ) ); var_dump( $a );` prints int(1).
+Post `is_admin=1` as a user without the capability. Send a valid `acme_delete` nonce with it. The wrong code runs the delete; the right one answers 403. In PHP, `$a = 0; extract( array( 'a' => 1 ) ); var_dump( $a );` prints int(1).
 
 ## Applies to
 

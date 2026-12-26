@@ -9,7 +9,7 @@ source: "https://developer.wordpress.org/reference/functions/register_post_type/
 summary: "WordPress 7.2 adds /random/ URLs that redirect to a random published post; the new randomable argument defaults to true for post types that are publicly queryable and have an archive."
 fix: "Set randomable to false when registering a post type with an archive whose entries must not be found by chance, and flush rewrite rules after changing it."
 aliases: ["randomable", "/random/ url", "random post redirect", "wp_enable_random_content_redirect", "random content redirect", "register_post_type randomable", "wp_is_random_content_redirect_enabled", "random archive", "unlisted post type"]
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 ## Why
@@ -20,29 +20,37 @@ In 7.2 a request to `/random/` redirects to a randomly chosen published post, `/
 
 ```php
 <?php
-register_post_type(
-	'acme_offer',
-	array(
-		'public'      => true,
-		'has_archive' => true,
-		'label'       => __( 'Offers', 'acme' ),
-	)
-);
+add_action( 'init', 'acme_register_offer' );
+
+function acme_register_offer() {
+	register_post_type(
+		'acme_offer',
+		array(
+			'public'      => true,
+			'has_archive' => true,
+			'label'       => __( 'Offers', 'acme' ),
+		)
+	);
+}
 ```
 
 ## Right
 
 ```php
 <?php
-register_post_type(
-	'acme_offer',
-	array(
-		'public'      => true,
-		'has_archive' => true,
-		'randomable'  => false,
-		'label'       => __( 'Offers', 'acme' ),
-	)
-);
+add_action( 'init', 'acme_register_offer' );
+
+function acme_register_offer() {
+	register_post_type(
+		'acme_offer',
+		array(
+			'public'      => true,
+			'has_archive' => true,
+			'randomable'  => false,
+			'label'       => __( 'Offers', 'acme' ),
+		)
+	);
+}
 ```
 
 ## Test

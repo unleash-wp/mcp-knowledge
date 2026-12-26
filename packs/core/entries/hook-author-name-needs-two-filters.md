@@ -8,7 +8,7 @@ source: "https://developer.wordpress.org/reference/hooks/the_author/"
 summary: "A filter on get_the_author_display_name changes the author name in blocks, but the_author() and the feeds still print the stored display name, which can be the login name."
 fix: "Filter the_author as well as get_the_author_display_name, or change the display name of the user."
 aliases: ["the_author", "get_the_author_display_name", "get_the_author_meta", "dc:creator", "feed shows username", "hide login name", "author name in RSS feed", "display_name equals user_login"]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Why
@@ -55,5 +55,6 @@ Author names on pages and in feeds. To hide a login name completely, these place
 
 - the address of the author archive, which contains `user_nicename`. WordPress derives it from the login name, and `?author=1` redirects to it
 - the REST API with `name` and `slug` under `/wp/v2/users`, and the sitemap of users
-- `wp_list_authors()`, the document title of the author archive and `author_name` in oEmbed responses
+- `wp_list_authors()`, the Breadcrumbs block and the document title on the author archive, and `author_name` in oEmbed responses
+- the CSS classes from `body_class()` on the author archive and from `comment_class()`, which contain `user_nicename`
 - comments, which store their own copy of the name

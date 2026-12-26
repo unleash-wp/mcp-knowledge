@@ -30,12 +30,16 @@ signals:
     class: certain
     language: php
     stripStrings: true
-updated: 2026-12-24
+  - match: '\bif\s*\(\s*(?:isset|!\s*empty)\s*\(\s*\$_(?:GET|POST|REQUEST)\b\s*\[[^\]\n]{1,60}\]\s*\)\s*&&\s*!\s*wp_verify_nonce\s*\('
+    class: context
+    language: php
+    condition: "Does the code go on when the nonce field is left out? The check then only runs for those who send one."
+updated: 2026-12-26
 ---
 
 ## Why
 
-A nonce ties a request to one user and one action for 12 to 24 hours. Without it, a page on another site can make a logged-in user's browser send the request to `admin-ajax.php` or `admin-post.php`. `check_ajax_referer()` and `check_admin_referer()` stop the request when the nonce is wrong. `wp_verify_nonce()` only returns a result, so a call whose result is ignored checks nothing. `check_ajax_referer()` with `false` as its third argument also returns instead of stopping, and then the result must be tested, as a truth value: the functions return `1` for a nonce up to 12 hours old, `2` for one between 12 and 24 hours and `false` for the rest, so `true === wp_verify_nonce( ... )` never matches and `1 === ...` refuses a valid nonce from the second half-day. A link or `GET` request that changes data needs a nonce too: `wp_nonce_url()` adds it, `check_admin_referer()` checks it. The page creates the nonce with `wp_create_nonce()` and sends it in the request, for example as `_ajax_nonce`. A nonce proves intent, not permission, so a capability check belongs next to it.
+A nonce ties a request to one user and one action for 12 to 24 hours. Without it, a page on another site can make a logged-in user's browser send the request to `admin-ajax.php` or `admin-post.php`. `check_ajax_referer()` and `check_admin_referer()` stop the request when the nonce is wrong. `wp_verify_nonce()` only returns a result, so a call whose result is ignored checks nothing. A test such as `isset( $_POST['_wpnonce'] ) && ! wp_verify_nonce( ... )` is no protection either: whoever leaves the field out passes it. The missing field must stop the request too, with `! isset( ... ) || ! wp_verify_nonce( ... )`. `check_ajax_referer()` with `false` as its third argument also returns instead of stopping, and then the result must be tested, as a truth value: the functions return `1` for a nonce up to 12 hours old, `2` for one between 12 and 24 hours and `false` for the rest, so `true === wp_verify_nonce( ... )` never matches and `1 === ...` refuses a valid nonce from the second half-day. A link or `GET` request that changes data needs a nonce too: `wp_nonce_url()` adds it, `check_admin_referer()` checks it. The page creates the nonce with `wp_create_nonce()` and sends it in the request, for example as `_ajax_nonce`. A nonce proves intent, not permission, so a capability check belongs next to it.
 
 ## Wrong
 

@@ -14,8 +14,15 @@ signals:
     class: context
     language: php
     condition: "Is the address taken from the request and not checked against a fixed list of hosts?"
+  - match: '\bwp_remote_(?:get|post|head|request)\s*\(\s*(?:esc_url_raw\s*\(\s*|sanitize_url\s*\(\s*)?\$(?!_)\w+'
+    class: context
+    language: php
+    stripStrings: true
+    condition: "Does the address in the variable come from the request, without a check against a fixed list of hosts?"
+    unless: '^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\b(?:in_array|wp_http_validate_url)\s*\('
+    unlessIn: function
 contributors: ["WordPress Security Skills by Rizvi (MIT)"]
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 ## Why

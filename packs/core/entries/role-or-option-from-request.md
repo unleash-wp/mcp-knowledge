@@ -22,7 +22,33 @@ signals:
     class: context
     language: php
     condition: "Is the role value from the request and not checked against a fixed list?"
-updated: 2026-12-20
+  - match: '[''"]role[''"]\s*(?:=>|\]\s*=(?!=))\s*(?:sanitize_[a-z_]+\s*\(\s*)?(?:wp_unslash\s*\(\s*)?\$_(?:GET|POST|REQUEST)\b'
+    class: context
+    language: php
+    condition: "Does this array reach wp_insert_user() or wp_update_user() without a check of the role against a fixed list?"
+    unless: '^(?![\s\S]*\bwp_(?:insert|update)_user\s*\(\s*\$)|\bin_array\s*\('
+    unlessIn: function
+  - match: '->(?:set_role|add_role)\s*\(\s*(?:sanitize_[a-z_]+\s*\(\s*)?\$(?!_)\w+'
+    class: context
+    language: php
+    stripStrings: true
+    condition: "Does the role in the variable come from the request, without a check against a fixed list?"
+    unless: '^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\b(?:in_array|array_key_exists|array_intersect_key)\s*\('
+    unlessIn: function
+  - match: '[''"]role[''"]\s*(?:=>|\]\s*=(?!=))\s*(?:sanitize_[a-z_]+\s*\(\s*)?(?:wp_unslash\s*\(\s*)?\$(?!_)\w+'
+    class: context
+    language: php
+    condition: "Does the role in the variable come from the request and reach wp_insert_user() or wp_update_user(), without a check against a fixed list?"
+    unless: '^(?![\s\S]*\bwp_(?:insert|update)_user\s*\()|^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\bin_array\s*\('
+    unlessIn: function
+  - match: '\b(?:update|add)_option\s*\(\s*(?:sanitize_[a-z_]+\s*\(\s*)?\$(?!_)\w+\s*\)?\s*,'
+    class: context
+    language: php
+    stripStrings: true
+    condition: "Does the option name in the variable come from the request, without a check against a fixed list?"
+    unless: '^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\b(?:in_array|array_key_exists|array_intersect_key)\s*\(|\bforeach\s*\(\s*(?:array\s*\(|\[|self::|static::)|\bforeach\s*\(\s*(?!\$_)[^;{}]{0,100}\bas\s+\$\w+\s*\)'
+    unlessIn: function
+updated: 2026-12-26
 ---
 
 ## Why

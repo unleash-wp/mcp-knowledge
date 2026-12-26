@@ -22,7 +22,13 @@ signals:
     condition: "Is the unserialized value taken from the request, even after base64_decode or wp_unslash, without a signature check first?"
     unless: 'allowed_classes[''\"]\s*=>\s*(?:false|array|\[)'
     unlessIn: call
-updated: 2026-12-20
+  - match: '(?<!function )\b(?:maybe_)?unserialize\s*\(\s*(?:(?:base64_decode|wp_unslash|stripslashes|urldecode|trim)\s*\(\s*){0,3}\$(?!_)\w+(?![^;]{0,200}\ballowed_classes[''\"]\s*=>\s*(?:false|array|\[))'
+    class: context
+    language: php
+    condition: "Does the variable come from the request or a cookie, without a signature check first?"
+    unless: '^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST|COOKIE)\b|->\s*get_param\s*\())|\bhash_equals\s*\('
+    unlessIn: function
+updated: 2026-12-26
 ---
 
 ## Why
