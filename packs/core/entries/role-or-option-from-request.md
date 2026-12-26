@@ -41,12 +41,13 @@ signals:
     condition: "Does the role in the variable come from the request and reach wp_insert_user() or wp_update_user(), without a check against a fixed list?"
     unless: '^(?![\s\S]*\bwp_(?:insert|update)_user\s*\()|^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\bin_array\s*\('
     unlessIn: function
-  - match: '\b(?:update|add)_option\s*\(\s*(?:sanitize_[a-z_]+\s*\(\s*)?\$(?!_)\w+\s*\)?\s*,'
+  # The lookbehind leaves out a loop over a fixed list, `foreach ( $fields as $field )`, right before the call.
+  - match: '\b(?:update|add)_option(?<!\bforeach\s{0,4}\(\s{0,4}(?:\$(?!_)[\w>-]{1,60}\s{1,4}as\s{1,4}|(?:array\s{0,4}\(|\[|self::|static::)[^;{}]{0,100}?\s{1,4}as\s{1,4}(?:\$\w{1,40}\s{0,4}=>\s{0,4})?)\$\w{1,40}\s{0,4}\)\s{0,4}\{?[^{}]{0,150}?(?:update|add)_option)\s*\(\s*(?:sanitize_[a-z_]+\s*\(\s*)?\$(?!_)\w+\s*(?:\)\s*)?,'
     class: context
     language: php
     stripStrings: true
     condition: "Does the option name in the variable come from the request, without a check against a fixed list?"
-    unless: '^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\b(?:in_array|array_key_exists|array_intersect_key)\s*\(|\bforeach\s*\(\s*(?:array\s*\(|\[|self::|static::)|\bforeach\s*\(\s*(?!\$_)[^;{}]{0,100}\bas\s+\$\w+\s*\)'
+    unless: '^(?![\s\S]*(?:\$_(?:GET|POST|REQUEST)\b|->\s*get_param\s*\())|\b(?:in_array|array_key_exists|array_intersect_key)\s*\('
     unlessIn: function
 updated: 2026-12-26
 ---
